@@ -7,7 +7,7 @@ const app = express();
 
 // CORS configuration
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   credentials: true
 }));
 
@@ -30,5 +30,13 @@ app.get('/api/health', (req, res) => {
     message: 'CollabX Backend is Running'
   });
 });
+
+// Auth Routes
+const authRouter = require('./modules/auth');
+app.use('/api/auth', authRouter);
+
+// Global Error Handler (Must be registered last)
+const errorHandler = require('./middleware/error.middleware');
+app.use(errorHandler);
 
 module.exports = app;
